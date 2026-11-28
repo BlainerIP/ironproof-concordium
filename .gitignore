@@ -1,0 +1,10 @@
+node_modules/
+*.tmp.mjs
+wallet*.json
+*.export
+anchors.log.tmp
+gate.log
+__pycache__/
+provider-*.log
+x402-spent-*.json
+custodian-run.log

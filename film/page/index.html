@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ironproof × Concordium</title>
+<meta name="description" content="Agents that cannot pay without a reason. Concordium Trusted Agents Hackathon, Accountable track.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0b0c; --panel:#121214; --line:#232327; --text:#f1efea; --mute:#a3a29e; --steel:#8b8f96; --gold:#d4a84b; --ok:#5fbf7a; --no:#e0505a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 400 17px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 16px 72px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+  .brand img { width: 30px; height: 30px; }
+  .brand span { font: 500 15px "Inter Tight", sans-serif; letter-spacing: .34em; color: var(--steel); }
+  h1 { font: 700 clamp(30px, 5vw, 46px)/1.1 "Inter Tight", sans-serif; margin: 0 0 10px; letter-spacing: -.01em; }
+  .lede { font-size: clamp(18px, 2.4vw, 22px); color: var(--text); margin: 0 0 6px; }
+  .lede b { color: var(--gold); font-weight: 600; }
+  .track { color: var(--mute); font-size: 14px; margin: 0 0 28px; }
+  video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border: 1px solid var(--line); border-radius: 12px; }
+  .meta { font: 400 13px "JetBrains Mono", monospace; color: var(--mute); margin: 10px 2px 44px; }
+  section { border-top: 1px solid var(--line); padding: 28px 0 4px; }
+  h2 { font: 500 13px "Inter Tight", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--steel); margin: 0 0 14px; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--steel); }
+  .ok { color: var(--ok); } .no { color: var(--no); }
+  a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(212,168,75,.35); }
+  a:hover { border-bottom-color: var(--gold); }
+  .tx { font: 400 13px "JetBrains Mono", monospace; word-break: break-all; }
+  footer { margin-top: 36px; color: var(--mute); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="mark.svg" alt=""><span>IRONPROOF</span></div>
+
+  <h1>Ironproof × Concordium</h1>
+  <p class="lede">Agents that cannot pay <b>without a reason</b>.</p>
+  <p class="track">Concordium Trusted Agents Hackathon (Encode Club) · Accountable track</p>
+
+  <video controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="film.mp4" type="video/mp4">
+  </video>
+  <div class="meta">Real Concordium testnet run · film built in code, voice synthesized locally</div>
+
+  <section>
+    <h2>What it does</h2>
+    <p>An AI agent wants to pay another agent over x402. Concordium tells you who stands behind the agent (agent 1022 in the CIS-8004 Agent Registry, testnet). Ironproof decides whether the payment may run, before it runs, against a formal policy checked by the Z3 solver, and seals why (Ed25519 + ML-DSA-65 over SHA3-512).</p>
+  </section>
+
+  <section>
+    <h2>The run on screen</h2>
+    <ul>
+      <li>The agent holds no key. A custodian pays only on an Ironproof ALLOW, and the sealed decision travels inside the payment memo.</li>
+      <li><span class="ok">Allowed:</span> an approved provider, 5 CCD. <span class="no">Blocked:</span> an unapproved payee (rule R3), and a 250 CCD report above the 100 CCD per-purchase limit (rule R1). Refusals are anchored on chain too.</li>
+      <li>Stolen-key attacks: a payment with no decision, and a replayed approval. The seller refuses both (HTTP 403).</li>
+      <li>Anyone can re-check a decision without trusting Ironproof: the transaction, the sealed record, two independent verifiers, and the agent's owner in the registry.</li>
+    </ul>
+    <p>The payment on chain:<br>
+      <a class="tx" href="https://ccdexplorer.io/testnet/transaction/2959cca98ac8cf6c9fac313c58c1c780ed6eb949d65933c62b9e749d0512dcb9" target="_blank" rel="noopener">2959cca98ac8cf6c9fac313c58c1c780ed6eb949d65933c62b9e749d0512dcb9</a></p>
+  </section>
+
+  <section>
+    <h2>Limits, stated up front</h2>
+    <ul>
+      <li>On testnet, the account identity comes from Concordium's test identity provider, which asks for no documents.</li>
+      <li>With a stolen key, coins can still move; the seller only refuses to serve them. That is why the agent never holds the key.</li>
+      <li>An anchor proves a decision existed and who published it, not that every decision was anchored.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Re-check it yourself</h2>
+    <p>Code, sealed dossiers and the two independent verifiers:<br>
+      <a class="tx" href="https://github.com/BlainerIP/ironproof-concordium" target="_blank" rel="noopener">github.com/BlainerIP/ironproof-concordium</a></p>
+  </section>
+
+  <footer><a href="https://ironproof.ai" target="_blank" rel="noopener">ironproof.ai</a></footer>
+</main>
+</body>
+</html>

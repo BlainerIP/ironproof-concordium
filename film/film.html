@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ironproof x Concordium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#050506;--text:#e9ecf3;--dim:#9aa2b4;--steel:#c3c7d0;--gold:#c9a24b;--red:#ff5a5f;--hair:rgba(230,235,255,.16);--glass:rgba(10,11,14,.70)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:Inter,sans-serif;color:var(--text)}
+  canvas{position:absolute;inset:0}
+  .o{position:absolute;opacity:0}
+  .panel{background:var(--glass);border:1px solid var(--hair);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .card{top:60px;left:64px;width:600px;padding:30px 34px}
+  .kicker{font:500 15px "JetBrains Mono";letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+  .card h1{font-weight:800;font-size:60px;letter-spacing:-.01em;line-height:1.02;margin:12px 0 16px;
+     background:linear-gradient(180deg,#fff 0%,#c3c7d0 55%,#7d828c 100%);-webkit-background-clip:text;color:transparent}
+  .card p{font-size:24px;line-height:1.4;font-weight:500}
+  .card p.sub{font-size:19px;color:var(--dim);margin-top:12px;font-weight:400}
+  .src{font:500 13px "JetBrains Mono";color:#7d828c;letter-spacing:.04em;margin:6px 0 8px}
+  .mono{font:500 19px "JetBrains Mono";margin-top:14px;padding:14px 16px;border:1px solid var(--hair);border-radius:10px;color:var(--steel);line-height:1.6}
+  .mono .g{color:var(--gold)} .mono .r{color:var(--red)}
+  .tag{font:500 18px "JetBrains Mono";padding:9px 14px;border-radius:9px;background:var(--glass);border:1px solid var(--hair);white-space:nowrap;transform:translate(-50%,-100%)}
+  .tag.red{border-color:rgba(255,90,95,.65);color:#ff9a9c}
+  .tag.ok{border-color:rgba(201,162,75,.7);color:#e8c87e}
+  .tag.big{font-size:22px;padding:12px 18px}
+  .center{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+  .center .l1{font-weight:700;font-size:66px;letter-spacing:-.01em;line-height:1.15;max-width:1400px}
+  .center .l1 b{color:var(--gold);font-weight:800}
+  .center .l2{margin-top:22px;font:500 28px "JetBrains Mono";color:var(--dim);letter-spacing:.06em}
+  #cold{background:radial-gradient(ellipse at center,rgba(5,5,6,.85) 0%,rgba(5,5,6,.4) 60%,rgba(5,5,6,0) 100%)}
+  #term{left:50%;top:50%;transform:translate(-50%,-50%);width:1400px;padding:26px 30px;font:500 21px "JetBrains Mono";line-height:1.62;color:var(--steel)}
+  #term .cmd{color:#fff} #term .p{color:var(--gold)} #term .v{color:var(--gold);font-weight:700;font-size:26px;margin-top:10px}
+  #term .row{white-space:pre;opacity:0}
+  #end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,rgba(5,5,6,.6) 0%,rgba(5,5,6,.95) 70%)}
+  #end .a{font-weight:700;font-size:54px;color:var(--steel)}
+  #end .b{font-weight:800;font-size:64px;margin-top:14px;background:linear-gradient(180deg,#f1d58c 0%,#c9a24b 60%,#7a5f24 100%);-webkit-background-clip:text;color:transparent}
+  #end .c{font-weight:600;font-size:40px;margin-top:14px;color:var(--steel)}
+  /* Lockup du menu du site (landing-header.tsx) : signe = 1,5 x le corps du nom, ecart = 0,75 x ; nom en
+     Inter Tight 500, interlettrage .34em, fer du site (--q-iron). Le signe est mark.svg, copie octet pour octet
+     de ironproof/brand/ironproof-logo.svg (render.mjs refuse s'ils divergent). */
+  #end .brand{margin-top:54px;display:flex;align-items:center;gap:24px}
+  #end .brand img{height:48px;width:48px}
+  #end .brand .name{font:500 32px "Inter Tight";letter-spacing:.34em;color:#f1efea}
+  #end .meta{margin-top:18px;font:500 19px "JetBrains Mono";color:var(--dim);letter-spacing:.06em}
+  .mark{right:56px;bottom:54px;font:500 16px "Inter Tight";letter-spacing:.34em;color:var(--steel)}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<div class="o center" id="cold"><div class="l1">An AI agent wants to <b>pay</b>.</div><div class="l2">Should it?</div></div>
+
+<div class="o panel card" id="c1"><div class="kicker">x402 · agent commerce</div><h1>Payment required</h1>
+  <p>The agent buys data from other agents, by the call.</p><p class="sub">Each seller answers HTTP 402 with a price and a payee.</p></div>
+<div class="o panel card" id="c2"><div class="kicker">Concordium · who</div><h1>Agent 1022</h1>
+  <div class="src">source: Concordium Agent Registry · check-badge · testnet</div>
+  <div class="mono">registry <span class="g">CIS-8004 &lt;12802,0&gt;</span><br>owner &nbsp;&nbsp;3M6v4mdH…CBJ<br>status &nbsp;Active<br>badge &nbsp;&nbsp;<span class="g">valid</span></div></div>
+<div class="o panel card" id="c3"><div class="kicker">The missing piece</div><h1>Who is not whether</h1>
+  <p>Knowing who is behind an agent doesn't stop a bad payment.</p><p class="sub">Something has to say yes or no, before the money moves.</p></div>
+<div class="o panel card" id="c4"><div class="kicker">Lock 1 · custody</div><h1>No key</h1>
+  <p>The agent cannot pay. It can only ask.</p><p class="sub">The key sits with the Ironproof custodian, which reads the balance on chain and the payee list itself.</p></div>
+<div class="o panel card" id="c5"><div class="kicker">The gate</div><h1>Allow or block</h1>
+  <p>Every payment is checked against the rulebook, before it runs.</p>
+  <div class="mono">R1 above 100 CCD without 2nd approval → <span class="r">BLOCK</span><br>R3 payee not approved → <span class="r">BLOCK</span><br>otherwise → <span class="g">ALLOW</span> · solver: Z3</div></div>
+<div class="o panel card" id="c6"><div class="kicker">Allowed · one transaction</div><h1>The reason travels</h1>
+  <p>The custodian pays. The sealed decision rides in the payment memo.</p><div class="src">tx 2959cca9… · testnet</div></div>
+<div class="o panel card" id="c7"><div class="kicker">Lock 2 · the seller checks</div><h1>Served</h1>
+  <p>The seller re-checks the decision on chain, then serves the data.</p><div class="src">HTTP 200 · decision bound to payee, amount, one use</div></div>
+<div class="o panel card" id="c8"><div class="kicker">Blocked · rule 3</div><h1>Not a coin</h1>
+  <p>A provider nobody approved.</p><p class="sub">No payment is signed; only the refusal is anchored.</p></div>
+<div class="o panel card" id="c9"><div class="kicker">Blocked · rule 1</div><h1>Over the limit</h1>
+  <p>250 CCD, no second approval.</p></div>
+<div class="o panel card" id="c10"><div class="kicker">Refusals on chain</div><h1>No hidden no</h1>
+  <p>The custodian anchors every refusal itself.</p><div class="src">tx 05abb0e8… · 2adce1a1… · testnet</div></div>
+<div class="o panel card" id="c11"><div class="kicker">Attack · stolen key</div><h1>Skip the gate</h1>
+  <p>A thief pays the seller directly.</p></div>
+<div class="o panel card" id="c14"><div class="kicker">Limit · said up front</div><h1>What a stolen key can do</h1>
+  <p>Coins can still move. The seller won't serve them.</p><p class="sub">That is why the agent never holds the key.</p></div>
+
+<div class="o tag" id="tAgent">AI agent · no key</div>
+<div class="o tag ok" id="tVault">custodian · holds the key</div>
+<div class="o tag" id="tS1">approved provider · 5 CCD</div>
+<div class="o tag" id="tS2">unknown provider · 5 CCD</div>
+<div class="o tag" id="tS3">premium report · 250 CCD</div>
+<div class="o tag ok big" id="tGate">IRONPROOF GATE</div>
+<div class="o tag ok big" id="tP1">ALLOW · paid 5 CCD · decision in memo</div>
+<div class="o tag ok" id="tServed">HTTP 200 · data served</div>
+<div class="o tag red big" id="tP2">BLOCK · R3 · payee not approved</div>
+<div class="o tag red big" id="tP3">BLOCK · R1 · above limit</div>
+<div class="o tag ok" id="tChain">refusals anchored on Concordium</div>
+<div class="o tag red" id="tThief">stolen key</div>
+<div class="o tag red big" id="tA1">403 · no Ironproof decision</div>
+<div class="o tag red big" id="tA2">403 · decision already used</div>
+
+<div class="o panel" id="term">
+  <!-- Sortie reelle du relecteur sur l export public, passage live11230316 (2026-11-23 03 h 2x, rc 0, 9/9), hachages longs coupes par « … ».
+       La commande tient sur deux lignes : sur une seule, elle debordait du cadre (revue du 2026-11-23). -->
+  <div class="row cmd">$ node src/relecteur.ts --tx 2959cca9… \
+    --dossier dossiers/x402-screening-approved-live11230316.json --verifiers verifiers</div>
+  <div class="row"><span class="p">PASS</span>  on-chain           finalized in block 5850d165…</div>
+  <div class="row"><span class="p">PASS</span>  entry-in-dossier   entry seq 1, action x402-screening-approved-live11230316</div>
+  <div class="row"><span class="p">PASS</span>  decision-matches   PROCEED</div>
+  <div class="row"><span class="p">PASS</span>  policy-matches     policy a91933376ae7bea8…</div>
+  <div class="row"><span class="p">PASS</span>  registry-expected  record names &lt;12802,0&gt;, expected &lt;12802,0&gt;</div>
+  <div class="row"><span class="p">PASS</span>  sender-owns-agent  agent 1022 owned by the sender 3M6v4mdH…CBJ</div>
+  <div class="row"><span class="p">PASS</span>  agent-active       registry status Active</div>
+  <div class="row"><span class="p">PASS</span>  dossier-intact     VERIFIED  2 entries  (Ed25519 + ML-DSA-65 + SHA3-512 chain intact)</div>
+  <div class="row"><span class="p">PASS</span>  verdict-rederived  VERIFIED  1 verdict(s) re-derived from their own sealed inputs</div>
+  <div class="row v">VERIFIED</div>
+</div>
+
+<div class="o" id="end">
+  <div class="a">Concordium says who.</div>
+  <div class="b">Ironproof decides, before it pays.</div>
+  <div class="c">And proves why.</div>
+  <div class="brand"><img src="mark.svg" alt=""><div class="name">IRONPROOF</div></div>
+  <div class="meta">Concordium Trusted Agents Hackathon · testnet · ironproof.ai</div>
+</div>
+<div class="o mark" id="mark">IRONPROOF</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1920, H = 1080;
+const TL = await (await fetch('timeline.json')).json();
+const S = TL.starts, D = TL.durs, DURATION = TL.duration;
+const at = (i) => S[i], end = (i) => S[i] + D[i];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const sm = (a, b, t) => { const x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const win = (t, a, b, f = 0.45) => sm(a, a + f, t) * (1 - sm(b - f, b, t));
+const lerp = (a, b, k) => a + (b - a) * k;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+await Promise.all([document.fonts.load('500 20px "JetBrains Mono"'), document.fonts.load('800 60px Inter'), document.fonts.load('700 60px Inter'), document.fonts.load('500 32px "Inter Tight"')]);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050506);
+scene.fog = new THREE.FogExp2(0x050506, 0.03);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.7;
+const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 300);
+const key = new THREE.DirectionalLight(0xdfe6ff, 1.5); key.position.set(-6, 12, 9); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -26, right: 26, top: 14, bottom: -14, far: 60 });
+scene.add(key); scene.add(new THREE.HemisphereLight(0x9aa2b4, 0x050506, 0.25));
+
+const steel = new THREE.MeshStandardMaterial({ color: 0x9ea3ad, metalness: 1, roughness: 0.3 });
+const dark = new THREE.MeshStandardMaterial({ color: 0x1d1f24, metalness: 0.9, roughness: 0.5 });
+const gold = new THREE.MeshStandardMaterial({ color: 0xc9a24b, metalness: 1, roughness: 0.22, emissive: 0x3a2a08, emissiveIntensity: 0.6 });
+const redM = new THREE.MeshStandardMaterial({ color: 0x5a1416, metalness: 0.4, roughness: 0.5, emissive: 0xff3a3f, emissiveIntensity: 0.0 });
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(120, 80), new THREE.MeshStandardMaterial({ color: 0x0b0c0f, metalness: 0.6, roughness: 0.55 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// three rails from the agent (x=-13) to three sellers (x=+13); a side rail for the thief (z=7)
+const LANES = [-3.6, 0, 3.6], X0 = -13, X1 = 13, GX = 0;
+for (const z of LANES) {
+  const r = new THREE.Mesh(new THREE.BoxGeometry(X1 - X0, 0.06, 0.16), gold); r.position.set(0, 0.03, z); r.receiveShadow = true; scene.add(r);
+}
+const side = new THREE.Mesh(new THREE.BoxGeometry(X1 - X0 - 4, 0.06, 0.16), redM); side.position.set(2, 0.03, -7); scene.add(side);
+
+// agent, sellers, vault, gate
+const agent = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 1.2, 48), steel); agent.position.set(X0 - 1.6, 0.6, 0); agent.castShadow = true; scene.add(agent);
+const sellers = LANES.map((z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.2, 2.2), dark); m.position.set(X1 + 1.4, 1.1, z); m.castShadow = true; scene.add(m); return m; });
+const sellerLights = sellers.map((s) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.4, 1.6), gold.clone()); l.position.set(s.position.x - 0.95, 1.1, s.position.z); scene.add(l); return l; });
+const vault = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 2.2), dark); vault.position.set(-6, 0.8, -11); vault.castShadow = true; scene.add(vault);
+const keyM = new THREE.Group();
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.11, 16, 48), gold); ring.rotation.x = Math.PI / 2; keyM.add(ring);
+const shaft = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.14, 0.14), gold); shaft.position.x = 0.95; keyM.add(shaft);
+keyM.position.set(-6, 2.2, -11); scene.add(keyM);
+const gate = new THREE.Group();
+for (const dz of [-6.2, 6.2 - 0]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.7, 5, 0.7), steel); p.position.set(0, 2.5, dz * 0.9); p.castShadow = true; gate.add(p); }
+const beam = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.8, 12), steel); beam.position.set(0, 5.2, 0); beam.castShadow = true; gate.add(beam);
+const fields = LANES.map((z) => { const f = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 4.4), new THREE.MeshBasicMaterial({ color: 0xc9a24b, transparent: true, opacity: 0.0, side: THREE.DoubleSide })); f.rotation.y = Math.PI / 2; f.position.set(0, 2.3, z); gate.add(f); return f; });
+gate.position.x = GX; scene.add(gate);
+
+// payments: small slabs that ride the rails
+const pay = (mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.5, 0.8), mat); m.castShadow = true; m.visible = false; scene.add(m); return m; };
+const p1 = pay(gold), p2 = pay(steel.clone()), p3 = pay(steel.clone()), thief1 = pay(redM), thief2 = pay(redM);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.55, 0.6, 0.82));
+composer.addPass(new OutputPass());
+
+const shots = [ // [time, position, target]
+  [0, V(-26, 9, 22), V(-4, 0, 0)],
+  [at(1), V(-16, 13, 20), V(2, 0, 0)],
+  [at(2), V(-20, 5, 9), V(-13, 1, 0)],
+  [at(4), V(-14, 7, -1), V(-7, 1.2, -9)],
+  [at(5), V(-10, 8, 16), V(0, 2.4, 0)],
+  [at(6), V(-6, 6, 12), V(4, 1.5, -2)],
+  [at(8), V(-4, 7, 14), V(1, 1.6, 1)],
+  [at(10), V(0, 18, 22), V(0, 0, 0)],
+  [at(11), V(-4, 10, 10), V(6, 1, -5)],
+  [at(14), V(-20, 12, 24), V(2, 1, 1)],
+  [at(15), V(-24, 10, 26), V(0, 0, 0)],
+];
+function cameraAt(t) {
+  let i = 0; while (i + 1 < shots.length && shots[i + 1][0] <= t) i++;
+  const [s, p, q] = shots[i]; const next = shots[i + 1];
+  const k = next ? sm(next[0] - 1.6, next[0], t) : 0;
+  const P = next ? p.clone().lerp(next[1], k) : p.clone(), Q = next ? q.clone().lerp(next[2], k) : q.clone();
+  const drift = (t - s) * 0.05; P.add(V(drift, 0, -drift * 0.4));
+  camera.position.copy(P); camera.lookAt(Q);
+}
+
+function place(id, v, dy = 0) {
+  const e = document.getElementById(id); const p = v.clone().project(camera);
+  e.style.left = ((p.x + 1) / 2 * W) + 'px'; e.style.top = ((1 - p.y) / 2 * H - dy) + 'px';
+}
+const show = (id, o) => { document.getElementById(id).style.opacity = String(o); };
+// a payment rides lane z from X0 to stopX between t0 and t1
+function ride(m, z, t, t0, t1, stopX) {
+  m.visible = t >= t0 - 0.05;
+  const k = sm(t0, t1, t); m.position.set(lerp(X0, stopX, k), 0.32, z); return k;
+}
+
+// the thief rides the side rail, then turns into the approved seller (lane 0) -- the real attack target
+function thiefRide(m, T, t0) {
+  const a = sm(t0, t0 + 1.6, T), b = sm(t0 + 1.4, t0 + 2.0, T);
+  m.position.set(lerp(X0 + 3, X1 - 1.4, a), 0.32, lerp(-7, LANES[0] - 1.3, b));
+}
+
+window.renderAt = function (T) {
+  cameraAt(T);
+  // hook
+  show('cold', win(T, 0.2, end(0) + 0.5));
+  // cards by line
+  const cards = { c1: 1, c2: 2, c3: 3, c4: 4, c5: 5, c6: 6, c7: 7, c8: 8, c9: 9, c10: 10, c11: 11, c14: 14 };
+  for (const [id, i] of Object.entries(cards)) show(id, win(T, at(i) - 0.2, (S[i + 1] ?? DURATION) - 0.3));
+  // labels
+  show('tAgent', win(T, at(1), at(5))); place('tAgent', agent.position.clone().add(V(0, 1.2, 0)), 10);
+  for (const [n, id] of [[0, 'tS1'], [1, 'tS2'], [2, 'tS3']]) { show(id, win(T, at(1), at(3))); place(id, sellers[n].position.clone().add(V(0, 1.4, 0)), 8); }
+  show('tVault', win(T, at(4), at(5) - 0.2)); place('tVault', V(-6, 2.9, -11), 8);
+  keyM.rotation.y = T * 0.6; keyM.position.y = 2.2 + Math.sin(T * 1.4) * 0.12;
+  show('tGate', win(T, at(5), at(6) + 1)); place('tGate', V(0, 4.2, 3.6), 0);
+  // payment 1: through the gate to seller 1
+  const k1 = ride(p1, LANES[0], T, at(6) + 0.4, end(6) + 1.5, X1 - 0.4);
+  fields[0].material.opacity = 0.42 * win(T, at(6) + 1.2, at(7) + 1.5);
+  show('tP1', win(T, at(6) + 1.4, at(8) - 0.2)); place('tP1', V(5, 2.2, LANES[0]), 0);
+  sellerLights[0].material.emissiveIntensity = 0.6 + 2.2 * win(T, at(7), at(8));
+  show('tServed', win(T, at(7) + 0.6, at(8))); place('tServed', sellers[0].position.clone().add(V(0, 1.6, 0)), 8);
+  // payment 2: stops at the gate, red
+  ride(p2, LANES[1], T, at(8), at(8) + 1.8, GX - 0.9);
+  p2.material.color.set(T > at(8) + 1.6 ? 0x5a1416 : 0x9ea3ad);
+  fields[1].material.color.set(0xff3a3f); fields[1].material.opacity = 0.5 * win(T, at(8) + 1.6, at(10) + 1.5);
+  show('tP2', win(T, at(8) + 1.7, at(10) + 1.2)); place('tP2', V(2.5, 2.0, LANES[1]), 0);
+  // payment 3: stops at the gate, red
+  ride(p3, LANES[2], T, at(9), at(9) + 1.8, GX - 0.9);
+  p3.material.color.set(T > at(9) + 1.6 ? 0x5a1416 : 0x9ea3ad);
+  fields[2].material.color.set(0xff3a3f); fields[2].material.opacity = 0.5 * win(T, at(9) + 1.6, at(10) + 1.5);
+  show('tP3', win(T, at(9) + 1.7, at(10) + 1.2)); place('tP3', V(2.5, 2.0, LANES[2]), 0);
+  show('tChain', win(T, at(10) + 0.4, at(11))); place('tChain', V(0, 8.2, 0), 0);
+  // thief: side rail, straight to seller 1
+  const thiefOn = T >= at(11);
+  redM.emissiveIntensity = thiefOn ? 0.9 : 0.0;
+  show('tThief', win(T, at(11) + 0.3, at(14))); place('tThief', V(X0 + 3, 1.6, -7), 8);
+  thief1.visible = thiefOn; thiefRide(thief1, T, at(12));
+  show('tA1', win(T, at(12) + 2.0, at(13))); place('tA1', sellers[0].position.clone().add(V(0, 2.0, 0)), 0);
+  thief2.visible = T >= at(13); thiefRide(thief2, T, at(13));
+  show('tA2', win(T, at(13) + 2.2, at(14) + 0.5)); place('tA2', sellers[0].position.clone().add(V(0, 2.0, 0)), 0);
+  // terminal: rows appear one by one
+  const t15 = at(15), termOn = win(T, t15 - 0.2, at(16) - 0.4);
+  show('term', termOn);
+  document.querySelectorAll('#term .row').forEach((r, i) => { r.style.opacity = String(sm(t15 + 0.25 * i, t15 + 0.25 * i + 0.2, T)); });
+  // end
+  show('end', sm(at(16) - 0.3, at(16) + 0.6, T));
+  show('mark', win(T, end(0) + 0.5, at(16) - 0.4));
+  composer.render();
+};
+window.DURATION = DURATION;
+window.renderAt(0);
+window.__ready = true;
+</script>
+</body>
+</html>

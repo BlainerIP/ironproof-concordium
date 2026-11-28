@@ -1,0 +1,14 @@
+{
+  "name": "sceal-verifier",
+  "version": "1.0.0",
+  "description": "Independent verifier for Sceal dossiers. Zero dependencies, zero build step.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node verify.ts",
+    "test": "node test.ts"
+  }
+}

@@ -1,0 +1,17 @@
+An AI agent wants to pay. Should it?
+It buys data from other agents, by the call, over x four-oh-two. Each seller answers: payment required.
+On Concordium, an agent carries the identity of the human behind it. Agent ten twenty-two. Registered. Badge valid.
+But knowing who is behind it doesn't stop a bad payment. Something has to say yes or no, before the money moves.
+So the agent holds no key. Not one. It can only ask.
+Every payment stops at the gate first. Ironproof checks it against the rulebook, and a solver gives the answer.
+The approved provider, five CCD. Allowed. The custodian pays, and the decision rides inside the payment itself.
+The seller reads that decision on chain, re-checks it, and only then hands over the data.
+A provider nobody approved. Blocked. Rule three. Not a single coin goes to it.
+A report above the spending limit, with no second approval. Blocked. Rule one.
+And the refusals are written on chain too. An agent can't hide a no.
+Now a thief steals the key and skips the gate.
+A payment with no decision. The seller refuses to serve it.
+A copy of a real approval, already used. Refused again. One decision, one payee, one amount, once.
+An honest limit: with a stolen key, coins can still move. The seller simply won't serve them. That's why the agent never holds the key.
+Last, anyone can check our work without trusting us. The transaction, the sealed record, two independent verifiers. Verified.
+So, should it pay? Concordium tells you who. Ironproof decides if it can, before it pays, and proves why.

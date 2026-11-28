@@ -1,0 +1,6 @@
+.venv/
+vo/*.wav
+node_modules/
+still_*.png
+*.mp4
+render.log

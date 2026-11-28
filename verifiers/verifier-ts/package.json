@@ -1,0 +1,12 @@
+{
+  "name": "ironproof-verdict-verifier",
+  "version": "1.0.0",
+  "description": "Independent re-deriver for Ironproof verdicts (SPEC_VERDICT.md). Zero dependencies, zero build step.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "verify": "node verify-verdict.ts",
+    "test": "node test-verdict.ts"
+  }
+}
